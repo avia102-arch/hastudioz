@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://avia102-arch.github.io/hastudioz/sitemap.xml
