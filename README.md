@@ -1,1 +1,1 @@
-# hastudioz
+# hastudioz סטודיז סטודיו לעריכה עצמאית
