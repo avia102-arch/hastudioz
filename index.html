@@ -249,6 +249,7 @@ dialog p{margin:0;font-size:14px;color:var(--soft)}
 <script src="fonts.js"></script>
 <script src="designs.js"></script>
 <script src="designs2.js"></script>
+<script src="designs3.js"></script>
 <script>
 {
 const $=i=>document.getElementById(i),$$=s=>[...document.querySelectorAll(s)];
@@ -698,7 +699,7 @@ const TP=[
 {n:'משפט',w:1080,h:1080,bg:['#fff8ec','#ffdcd6'],o:[{scene:'flowers'},TX('צעד קטן היום\nשווה יותר\nמתוכנית גדולה\nלמחר',540,365,112,'Frank Ruhl Libre',{fill:'#3b2350',lineHeight:1.05})]},
 {n:'דף ריק',w:1080,h:1080,bg:'#ffffff',o:[]}];
 TP.splice(-1,0,...(window.DESIGNS||[]));
-const objs=async t=>{const r=[];for(const d of t.o){let o;if(d.scene){o=await scene(d.scene,t.w,t.h);place(o,t.w/2,t.h/2)}else if(d.el){const g=d.el[0],i=d.el[1];if(!ELS[g])continue;o=mkEl(g,i);if(d.c)o.adj.i.forEach(j=>{const q=o._objects[j];q.set(partCol(q),d.c)});o.scale(d.s/100);o.rotate(d.a);place(o,d.x,d.y)}else if(d.k){o=mkShape(d.k,{fill:d.f,...d.p});o.set({scaleX:d.w/o.width,scaleY:d.h/o.height});place(o,d.x,d.y)}else{o=mkText(d.t,{fontSize:d.s,fontFamily:d.f,width:t.w*.86,...d.p});await fontUp(o);place(o,d.x,d.y)}r.push(o)}return r};
+const objs=async t=>{const r=[];for(const d of t.o){let o;if(d.scene){o=await scene(d.scene,t.w,t.h);place(o,t.w/2,t.h/2)}else if(d.dr){o=mkParts(...d.dr);o.scale(d.s/Math.max(o.width,o.height));o.rotate(d.a||0);place(o,d.x,d.y)}else if(d.el){const g=d.el[0],i=d.el[1];if(!ELS[g])continue;o=mkEl(g,i);if(d.c)o.adj.i.forEach(j=>{const q=o._objects[j];q.set(partCol(q),d.c)});o.scale(d.s/100);o.rotate(d.a);place(o,d.x,d.y)}else if(d.k){o=mkShape(d.k,{fill:d.f,...d.p});o.set({scaleX:d.w/o.width,scaleY:d.h/o.height});place(o,d.x,d.y)}else{o=mkText(d.t,{fontSize:d.s,fontFamily:d.f,width:t.w*.86,...d.p});await fontUp(o);place(o,d.x,d.y)}r.push(o)}return r};
 const useT=async t=>{const l=await objs(t),many=deck.length>1&&[W,H];if(crop)endCrop();c.discardActiveObject();c.remove(...c.getObjects());W=t.w;H=t.h;bg=t.bg;l.forEach(o=>c.add(o));doFit();sync();if(many&&(many[0]!==W||many[1]!==H)){$('pw').value=many[0];$('ph').value=many[1];$('resize').click()}else commit()};
 $('tpl').innerHTML=TP.map((t,i)=>`<button data-p="${i}" data-g="${DESIGN_GROUP(t)}"><img alt="" id="tp${i}">${t.n}</button>`).join('');
 $('tpg').innerHTML=['הכול',...DESIGN_GROUPS].map((g,i)=>`<button type="button" class="btn${i?'':' on'}" aria-pressed="${!i}">${g}</button>`).join('');
