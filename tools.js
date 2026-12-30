@@ -16,7 +16,9 @@ const APPS=[['collage','קולאז׳ תמונות','כמה תמונות בדף �
 ['qr','קוד QR','לקישור או לרשת Wi‑Fi',pic('<path d="M6 6H24V24H6ZM36 6H54V24H36ZM6 36H24V54H6Z" fill="none" stroke="#1c1c1c" stroke-width="5"/><path d="M12 12H18V18H12ZM42 12H48V18H42ZM12 42H18V48H12ZM34 34H41V41H34ZM46 34H54V41H46ZM34 46H41V54H34ZM46 47H54V54H46ZM28 6H32V16H28ZM28 26H34V31H28Z" fill="#1c1c1c"/>')],
 ['table','טבלה','מחירון, לוח זמנים',pic('<rect x="5" y="8" width="50" height="44" rx="6" fill="#fff" stroke="#2f5bea" stroke-width="3"/><path d="M5 14Q5 8 11 8H49Q55 8 55 14V21H5Z" fill="#2f5bea"/><path d="M5 36H55M22 21V52M39 21V52" stroke="#2f5bea" stroke-width="2.500"/>')],
 ['chart','תרשים','עמודות, עוגה או קו',pic('<path d="M6 54H55" stroke="#6b7488" stroke-width="3" stroke-linecap="round"/><rect x="10" y="30" width="10" height="22" rx="3" fill="#ff8fb3"/><rect x="25" y="16" width="10" height="36" rx="3" fill="#4b73ff"/><rect x="40" y="24" width="10" height="28" rx="3" fill="#ffb52e"/>')]];
-H.innerHTML=APPS.map(a=>`<button type="button" data-a="${a[0]}">${a[3]}${a[1]}<small>${a[2]}</small></button>`).join('');
+const tiles=()=>H.innerHTML=APPS.map(a=>`<button type="button" data-a="${a[0]}">${a[3]}${a[1]}<small>${a[2]}</small></button>`).join('');tiles();
+/* cool.js adds its own at the top */
+st.addApps=(l,ui)=>{APPS.unshift(...l.map(a=>[a[0],a[1],a[2],pic(a[3])]));Object.assign(UI,ui);tiles()};
 const need=()=>{const[w,h]=st.size();return{w,h,m:Math.min(w,h)}},on=(s,f)=>V.querySelectorAll(s).forEach(e=>e.onclick=f);
 const open=k=>{H.hidden=true;V.hidden=false;const a=APPS.find(x=>x[0]===k);V.innerHTML=`<button type="button" class="bk">→ כל הכלים</button><h3>${a[1]}</h3><div id="appb" style="display:grid;gap:12px"></div>`;V.firstChild.onclick=()=>{V.hidden=true;H.hidden=false;at=''};at=k;UI[k]($('appb'));$('panel').scrollTop=0};let at='';
 H.onclick=e=>{const b=e.target.closest('button');if(b)open(b.dataset.a)};st.app=k=>{st.go('more');open(k)};

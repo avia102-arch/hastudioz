@@ -245,6 +245,7 @@ dialog p{margin:0;font-size:14px;color:var(--soft)}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/fabric.js/5.3.0/fabric.min.js"></script>
 <script src="elements.js"></script>
 <script src="elements2.js"></script>
+<script src="elements3.js"></script>
 <script src="fonts.js"></script>
 <script src="designs.js"></script>
 <script src="designs2.js"></script>
@@ -449,7 +450,7 @@ $('snofill').onchange=e=>{each('shape',o=>o.set({fill:e.target.checked?'transpar
 /* elements: ready drawings from elements.js, added as a group of paths */
 const ELS=window.ELEMENTS||{},isEl=o=>o?.type==='group'&&o.kind==='el';
 const mkEl=(g,i)=>mkParts(...ELS[g][i]);
-const mkParts=(name,main,parts)=>{return new fabric.Group(parts.map(([d,col,w])=>{const p=new fabric.Path(d,{kind:'shape',name,strokeLineCap:'round',strokeLineJoin:'round',...(w?{fill:'transparent',stroke:col,strokeWidth:w}:{fill:col,strokeWidth:0})});p.setPositionByOrigin(new fabric.Point(p.pathOffset.x,p.pathOffset.y),'center','center');return p}),{kind:'el',name,adj:{i:main}})};
+const mkParts=(name,main,parts)=>{return new fabric.Group(parts.map(([d,col,w,eo])=>{const p=new fabric.Path(d,{kind:'shape',name,...(eo?{fillRule:'evenodd'}:{}),strokeLineCap:'round',strokeLineJoin:'round',...(w?{fill:'transparent',stroke:col,strokeWidth:w}:{fill:col,strokeWidth:0})});p.setPositionByOrigin(new fabric.Point(p.pathOffset.x,p.pathOffset.y),'center','center');return p}),{kind:'el',name,adj:{i:main}})};
 const partCol=p=>p.strokeWidth&&p.fill==='transparent'?'stroke':'fill';
 $('eg').innerHTML=['צורות',...Object.keys(ELS)].map((g,i)=>`<button type="button" class="btn" data-eg="${i}">${g}</button>`).join('');
 const showEl=n=>{const g=Object.keys(ELS)[n-1];$('shapes').hidden=!!g;$('els').hidden=!g;$$('#eg button').forEach((b,j)=>{b.classList.toggle('on',j===n);b.setAttribute('aria-pressed',j===n)});
@@ -729,7 +730,12 @@ window.studio.ready=(async()=>{const get=k=>Promise.race([idb('readonly',o=>o.ge
 <script src="photos.js"></script>
 <script src="pages.js"></script>
 <script src="qr.js"></script>
+<script src="lib.js"></script>
+<script src="gif.js"></script>
 <script src="tools.js"></script>
+<script src="cool.js"></script>
+<script src="scenes.js"></script>
+<script src="magic.js"></script>
 <script src="home.js"></script>
 <script src="help.js"></script>
 <script src="tour.js"></script>

@@ -6,7 +6,7 @@ const file=j=>{const s=atob(j.data),a=new Uint8Array(s.length);for(let i=0;i<s.l
 const post=async(what,b,signal)=>file(await st.gem(what,b,signal));
 st.whyAI=c=>WHY[c];st.gemSpeak=(text,who,pace)=>post('speak',{text,who,pace});st.gemPaint();
 /* the helper asks the way it does inside Claude; here Gemini answers, when it is linked */
-const sample=async(m,o={})=>{const j=await st.gem('chat',{messages:typeof m==='string'?[{role:'user',content:m}]:m},o.signal,true);o.onText?.({text:j.text,delta:j.text});return{text:j.text}};
+const sample=async(m,o={})=>{const j=await st.gem('chat',{messages:typeof m==='string'?[{role:'user',content:m}]:m,max:o.max},o.signal,true);o.onText?.({text:j.text,delta:j.text});return{text:j.text}};
 window.claude={use:async n=>n==='sample'?sample:null};
 const MODES=[['photo','תמונה'],['bg','רקע לדף'],['el','אלמנט'],['edit','שינוי תמונה']],STY=[['כמו צילום','a realistic photograph'],['איור צבעוני','a colourful polished illustration'],['ציור בצבעי מים','a watercolour painting'],['תלת־ממד','a soft 3D render'],['קווי ומינימלי','a clean flat minimal drawing'],['לפי התיאור שלי','']];
 const IDEA={photo:['ילדה מחייכת בשדה חמניות','שולחן קפה ליד חלון בגשם','כלב רץ על חוף הים'],bg:['יער ערפילי בבוקר','שמיים בצבעי פסטל','מרקם נייר עדין'],el:['כדור פורח מפוספס','עוגת יום הולדת','חללית קטנה'],edit:['להחליף את הרקע לחוף ים','להוסיף זר פרחים על השולחן','לשנות את התאורה לשקיעה']};
