@@ -1,5 +1,5 @@
 /* The newest files when there is a connection, the last ones seen when there is none */
-const NAME='studio-9b0248d4e6',LIBS=['cdnjs.cloudflare.com','cdn.jsdelivr.net','fonts.googleapis.com','fonts.gstatic.com'];
+const NAME='studio-edc138b811',LIBS=['cdnjs.cloudflare.com','cdn.jsdelivr.net','fonts.googleapis.com','fonts.gstatic.com'];
 self.addEventListener('install',e=>{self.skipWaiting()});
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(l=>Promise.all(l.filter(k=>k.startsWith('studio-')&&k!==NAME).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 const keep=async(q,r)=>{if(r&&(r.ok||r.type==='opaque')){const c=await caches.open(NAME);await c.put(q,r.clone()).catch(()=>{})}return r};
