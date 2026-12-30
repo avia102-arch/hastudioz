@@ -7,7 +7,7 @@
 <meta property="og:type" content="website"><meta property="og:site_name" content="הסטודיז"><meta property="og:locale" content="he_IL"><meta property="og:title" content="הסטודיז – סטודיו לעריכה עצמאית"><meta property="og:description" content="סטודיז (הסטודיז) הוא סטודיו לעריכה עצמאית בעברית: עריכת תמונות, הסרת רקע, הזמנות, מצגות, סרטונים וקריינות. עובד בדפדפן, בלי התקנה ובלי הרשמה.">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"הסטודיז","alternateName":["סטודיז","Hastudioz"],"applicationCategory":"DesignApplication","operatingSystem":"Web","inLanguage":"he","description":"סטודיז (הסטודיז) הוא סטודיו לעריכה עצמאית בעברית: עריכת תמונות, הסרת רקע, הזמנות, מצגות, סרטונים וקריינות. עובד בדפדפן, בלי התקנה ובלי הרשמה."}</script>
-<link rel="canonical" href="https://avia102-arch.github.io/hastudioz/"><meta property="og:url" content="https://avia102-arch.github.io/hastudioz/"><meta property="og:image" content="https://avia102-arch.github.io/hastudioz/share.png"><meta name="google-site-verification" content="tzpIoyAvmi2CUZUefPlJqaCOc1sM4meQwgAiC1Vurgk"><meta name="google-site-verification" content="LQ8-k8CJFMx7KU_PHpuJGOitjq9t_h04u4RI5Wco3ok">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#ff8fc4"><meta name="apple-mobile-web-app-title" content="הסטודיז"><link rel="canonical" href="https://avia102-arch.github.io/hastudioz/"><meta property="og:url" content="https://avia102-arch.github.io/hastudioz/"><meta property="og:image" content="https://avia102-arch.github.io/hastudioz/share.png"><meta name="google-site-verification" content="tzpIoyAvmi2CUZUefPlJqaCOc1sM4meQwgAiC1Vurgk"><meta name="google-site-verification" content="LQ8-k8CJFMx7KU_PHpuJGOitjq9t_h04u4RI5Wco3ok">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@400;700&family=Assistant:wght@400;700&family=Bellefair&family=Frank+Ruhl+Libre:wght@400;700&family=Heebo:wght@400;500;700&family=Karantina:wght@400;700&family=Rubik:wght@400;500;700&family=Secular+One&family=Suez+One&family=Varela+Round&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alef:wght@400;700&family=Bona+Nova:wght@400;700&family=Cardo:wght@400;700&family=David+Libre:wght@400;700&family=Fredoka:wght@400;700&family=Gveret+Levin&family=Handjet:wght@400;700&family=IBM+Plex+Sans+Hebrew:wght@400;700&family=M+PLUS+Rounded+1c:wght@400;700&family=Miriam+Libre:wght@400;700&family=Noto+Rashi+Hebrew:wght@400;700&family=Noto+Sans+Hebrew:wght@400;700&family=Noto+Serif+Hebrew:wght@400;700&family=Open+Sans:wght@400;700&family=Playpen+Sans+Hebrew:wght@400;700&family=Rubik+80s+Fade&family=Rubik+Bubbles&family=Rubik+Doodle+Shadow&family=Rubik+Glitch&family=Rubik+Mono+One&family=Rubik+Spray+Paint&family=Rubik+Wet+Paint&family=Solitreo&family=Tinos:wght@400;700&display=swap">
@@ -167,7 +167,7 @@ dialog p{margin:0;font-size:14px;color:var(--soft)}
 <rect x="197" y="101" width="29" height="17" rx="8.5" fill="#7d2ae8"/><path d="M207 101V118M201 109.500H204" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/></svg></div>
 <div class="row"><button class="btn go" id="hiopen">פתיחת תמונה</button><button class="btn" id="hiblank">דף ריק</button></div>
 <h2>תבניות להתחלה</h2>
-<div id="tpl" class="g3"></div><p>אלה דוגמאות. את המילים, הצבעים והתמונות מחליפים בלחיצה.</p>
+<div class="row" id="tpg" role="group" aria-label="סוג תבנית"></div><div id="tpl" class="g3"></div><p>אלה דוגמאות. את המילים, הצבעים והתמונות מחליפים בלחיצה.</p>
 <h3>גודל הדף</h3>
 <label class="f"><span>גודל מוכן</span><select id="preset" style="grid-column:1/-1"></select></label>
 <div class="row"><label class="f"><span>רוחב</span><input type="number" id="pw" min="16" max="5000"></label><label class="f"><span>גובה</span><input type="number" id="ph" min="16" max="5000"></label></div>
@@ -224,6 +224,7 @@ dialog p{margin:0;font-size:14px;color:var(--soft)}
 <div class="g3" id="ratios"></div>
 <button class="btn go" id="cropok">חיתוך</button><button class="btn" id="cropno">ביטול</button></section>
 <section data-t="hist" hidden><h2>היסטוריה</h2><p>לחיצה על שלב מחזירה את העיצוב למצב שהיה בו. אפשר לעבור קדימה ואחורה כל עוד לא משנים משהו חדש.</p><ul id="steps"></ul></section>
+<section data-t="more" hidden><h2>עוד כלים</h2></section>
 <section data-t="layers" hidden><h2>שכבות</h2><p id="nolayers">עוד אין כאן כלום. הוסיפו תמונה, טקסט או צורה וזה יופיע ברשימה.</p><ul id="layers"></ul>
 <div class="row"><button class="btn" id="grp">חיבור כל החלקים</button><button class="btn" id="ungrp">פירוק לחלקים</button></div><p>החיבור הופך את החלקים לפריט אחד. כדי לחבר רק חלק מהם, בוחרים אותם קודם: Shift ולחיצה, או גרירת מסגרת סביבם.</p></section>
 <section id="common" hidden><h3 style="margin:0">הפריט שנבחר</h3><div id="cr" style="display:grid;gap:6px"></div>
@@ -243,16 +244,18 @@ dialog p{margin:0;font-size:14px;color:var(--soft)}
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/fabric.js/5.3.0/fabric.min.js"></script>
 <script src="elements.js"></script>
+<script src="elements2.js"></script>
 <script src="fonts.js"></script>
 <script src="designs.js"></script>
+<script src="designs2.js"></script>
 <script>
 {
 const $=i=>document.getElementById(i),$$=s=>[...document.querySelectorAll(s)];
-const IC={undo:'M9 7 4 12l5 5M4 12h10a6 6 0 0 1 6 6',redo:'M15 7l5 5-5 5M20 12H10a6 6 0 0 0-6 6',folder:'M3 19V5h6l2 3h10v11z',copy:'M9 9h11v11H9zM15 9V4H4v11h5',up:'M12 20V5M6 11l6-6 6 6',down:'M12 4v15M6 13l6 6 6-6',center:'M12 3v18M3 12h18M7 8h10v8H7z',trash:'M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5',minus:'M5 12h14',plus:'M5 12h14M12 5v14',ar:'M4 6h16M10 12h10M7 18h13',ac:'M4 6h16M8 12h8M6 18h12',al:'M4 6h16M4 12h10M4 18h13',
+const IC={more:'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM17 13v8M13 17h8',undo:'M9 7 4 12l5 5M4 12h10a6 6 0 0 1 6 6',redo:'M15 7l5 5-5 5M20 12H10a6 6 0 0 0-6 6',folder:'M3 19V5h6l2 3h10v11z',copy:'M9 9h11v11H9zM15 9V4H4v11h5',up:'M12 20V5M6 11l6-6 6 6',down:'M12 4v15M6 13l6 6 6-6',center:'M12 3v18M3 12h18M7 8h10v8H7z',trash:'M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5',minus:'M5 12h14',plus:'M5 12h14M12 5v14',ar:'M4 6h16M10 12h10M7 18h13',ac:'M4 6h16M8 12h8M6 18h12',al:'M4 6h16M4 12h10M4 18h13',
 clock:'M4 12a8 8 0 1 0 3-6.200M4 4v4h4M12 8v4l3 2',join:'M9 8H7a4 4 0 0 0 0 8h2M15 8h2a4 4 0 0 1 0 8h-2M8 12h8',split:'M4 4h6v6H4zM14 14h6v6h-6zM14 4h6v6h-6zM4 14h6v6H4z',ai:'M10 4l2 6 6 2-6 2-2 6-2-6-6-2 6-2zM18 3v4M16 5h4',deck:'M3 4h18v12H3zM12 16v4M8 20h8M10 8l4 2-4 2z',page:'M4 4h7v7H4zM14 4h6v4h-6zM14 11h6v9h-6zM4 14h7v6H4z',video:'M3 6h12v12H3zM15 10l6-3v10l-6-3',sound:'M9 18V5l11-2v13M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0M20 16a3 3 0 1 1-6 0 3 3 0 0 1 6 0',image:'M3 5h18v14H3zM3 16l5-5 4 4 3-3 6 6M16 9h.01',text:'M5 7V4h14v3M12 4v16M9 20h6',shape:'M4 4h9v9H4zM15.500 9.500a5.500 5.500 0 1 1-6 6',draw:'M4 20l1-5L16 4l4 4L9 19zM14 6l4 4',crop:'M7 2v15h15M2 7h15v15',layers:'M12 3l9 5-9 5-9-5zM3 13l9 5 9-5',eye:'M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 9.500a2.500 2.500 0 1 0 0 5 2.500 2.500 0 0 0 0-5',lock:'M6 11h12v9H6zM9 11V7a3 3 0 0 1 6 0v4'};
 const ico=n=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${IC[n]}"/></svg>`;
 $$('[data-i]').forEach(b=>b.insertAdjacentHTML('afterbegin',ico(b.dataset.i)));
-const TABS=[['page','דף'],['deck','מצגת'],['ai','AI'],['image','תמונה'],['video','וידאו'],['sound','אודיו'],['crop','חיתוך'],['text','טקסט'],['shape','צורות'],['draw','ציור'],['layers','שכבות']];
+const TABS=[['page','דף'],['deck','מצגת'],['ai','AI'],['image','תמונה'],['video','וידאו'],['sound','אודיו'],['crop','חיתוך'],['text','טקסט'],['shape','צורות'],['draw','ציור'],['more','עוד כלים'],['layers','שכבות']];
 $('rail').innerHTML=TABS.map(([k,n])=>`<button data-tab="${k}" aria-pressed="${k==='page'}">${ico(k)}${n}</button>`).join('');
 let tt;const toast=m=>{$('toast').textContent=m;$('toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('toast').classList.remove('on'),3200)};
 
@@ -261,7 +264,7 @@ else{
 $('wait').hidden=true;
 fabric.textureSize=3200;fabric.perfLimitSizeTotal=16e6;
 Object.assign(fabric.Object.prototype,{cornerColor:'#fff',cornerStrokeColor:'#7d2ae8',borderColor:'#7d2ae8',cornerSize:12,touchCornerSize:30,transparentCorners:false,cornerStyle:'circle',borderScaleFactor:2});
-const F=fabric.Image.filters,P=26,MAX=3200,PROPS=['name','adj','kind','locked','rad','selectable','evented','direction','editable','fx','curve','ls','role','anim','vid'];
+const F=fabric.Image.filters,P=26,MAX=3200,PROPS=['name','adj','kind','locked','rad','selectable','evented','direction','editable','fx','curve','ls','role','anim','vid','slot'];
 let W=1080,H=1350,bg='#ffffff',z=1,tab='page',exporting=false,crop=null,guides=[],fit=true;
 const c=new fabric.Canvas('c',{preserveObjectStacking:true,selectionColor:'#7d2ae822',selectionBorderColor:'#7d2ae8'});
 
@@ -475,8 +478,15 @@ c.on('path:created',e=>{e.path.set({name:'ציור'});commit()});
 const SZ=[['פוסט מרובע, 1080×1080',1080,1080],['פוסט אנכי, 1080×1350',1080,1350],['סטורי, 1080×1920',1080,1920],['תמונה ממוזערת לסרטון, 1280×720',1280,720],['מצגת, 1920×1080',1920,1080],['A4 לאורך, 1240×1754',1240,1754],['A4 לרוחב, 1754×1240',1754,1240],['כרטיס ביקור, 1063×591',1063,591]];
 $('preset').innerHTML='<option value="">מותאם אישית</option>'+SZ.map((s,i)=>`<option value="${i}">${s[0]}</option>`).join('');
 $('preset').onchange=e=>{const s=SZ[e.target.value];if(s&&e.target.value!==''){$('pw').value=s[1];$('ph').value=s[2];$('resize').click()}};
-$('resize').onclick=()=>{const w=Math.round(+$('pw').value),h=Math.round(+$('ph').value);if(!(w>=16&&h>=16&&w<=5000&&h<=5000))return toast('רוחב וגובה צריכים להיות בין 16 ל־5000');c.discardActiveObject();const k=Math.min(w/W,h/H),dx=(w-W*k)/2,dy=(h-H*k)/2;
- c.getObjects().forEach(o=>{const full=o.type==='image'&&!o.angle&&o.getScaledWidth()>=W-2&&o.getScaledHeight()>=H-2;const p=o.getCenterPoint();if(full){const q=Math.max(w/o.width,h/o.height);o.set({scaleX:q,scaleY:q});if(o.rad)round(o,o.rad);place(o,w/2,h/2)}else{o.set({scaleX:o.scaleX*k,scaleY:o.scaleY*k});flat(o);place(o,p.x*k+dx,p.y*k+dy)}});W=w;H=h;doFit();sync();commit()};
+/* the same design on a page of another shape: a picture that covers the page covers the new one, what lies on an edge stays on it,
+   a strip across the page is stretched, and whatever sits on another item moves with it */
+const refit=(l,A,B,w,h)=>{const k=Math.min(w/A,h/B),done=[];l.forEach(o=>{const p=o.getCenterPoint(),b=o.getBoundingRect(true,true),area=b.width*b.height,R={o,b,area};
+ if(o.type==='image'&&!o.angle&&o.getScaledWidth()>=A-2&&o.getScaledHeight()>=B-2){const q=Math.max(w/o.width,h/o.height);o.set({scaleX:q,scaleY:q});if(o.rad)round(o,o.rad);place(o,w/2,h/2);return}
+ const host=done.filter(d=>d.area>area&&d.area<A*B*.6&&p.x>=d.b.left&&p.x<=d.b.left+d.b.width&&p.y>=d.b.top&&p.y<=d.b.top+d.b.height).pop(),wide=b.left<=A*.01&&b.left+b.width>=A*.99,tall=b.top<=B*.01&&b.top+b.height>=B*.99,flatShape=o.type==='path'&&!o.angle;
+ const side=(lo,sz,full,own)=>own?0:lo<=full*.015?-1:lo+sz>=full*.985?1:0;R.x=host?host.x:side(b.left,b.width,A,wide);R.y=host?host.y:side(b.top,b.height,B,tall);
+ const fw=flatShape&&wide,fh=flatShape&&tall;o.set({scaleX:o.scaleX*(fw?w/A:k),scaleY:o.scaleY*(fh?h/B:k)});if(!o.curve)flat(o);
+ const at=(v,full,now,a)=>a<0?v*k:a>0?now-(full-v)*k:now/2+(v-full/2)*k;place(o,fw?p.x*w/A:at(p.x,A,w,R.x),fh?p.y*h/B:at(p.y,B,h,R.y));done.push(R)})};
+$('resize').onclick=()=>{const w=Math.round(+$('pw').value),h=Math.round(+$('ph').value);if(!(w>=16&&h>=16&&w<=5000&&h<=5000))return toast('רוחב וגובה צריכים להיות בין 16 ל־5000');c.discardActiveObject();refit(c.getObjects(),W,H,w,h);W=w;H=h;doFit();sync();commit()};
 const setBg=v=>{bg=v;c.requestRenderAll()};
 
 let GR=[['#00c4cc','#7d2ae8'],['#ffb347','#d6006c'],['#8fd3f4','#2b6fb3'],['#fff3a0','#ff9a3c'],['#1f9d55','#0b3d3a'],['#fbc2d4','#fff1e6'],['#3a3a3a','#0c0c0c']];
@@ -576,7 +586,7 @@ window.studio={size:()=>[W,H],deck:()=>({list:deck,i:pg}),thumbs:shots,
  async pack(t){const l=await objs(t);return JSON.stringify({W:t.w,H:t.h,bg:t.bg,j:{version:fabric.version,objects:l.map(o=>o.toObject(PROPS))}})},
  async setDeck(list,i,label){if(busy)return;endWrite();if(crop)endCrop();const same=deck[pg]===list[i];deck=list;pg=i;if(!same)await load(deck[pg]);push(label)},
  async goPage(i){if(busy||i===pg||!deck[i])return;endWrite();if(crop)endCrop();pg=i;await load(deck[pg]);window.studio.onDeck?.();keep()},
- idb,flush,revive,setCur,openFile,addFiles,getP,dropP,reg,unreg:u=>{URL.revokeObjectURL(u);blobs.delete(u)},imgFrom,toBlob,elOf,blobOf:u=>blobs.get(u),lab:()=>plab,setLab(v){plab=v;keep()},settle:async()=>{endWrite();if(!busy)commit()},say:()=>sy,setSay(v){sy=v;commit()},tracks:()=>au,setTracks(l){au=l;keep()},exporting:()=>exporting,
+ idb,flush,revive,get TP(){return TP},PROPS,ingest,round,mkShape,refit,getBg:()=>bg,setBg:v=>{bg=v;c.requestRenderAll();commit();sync()},join:()=>join(),setCur,openFile,addFiles,getP,dropP,reg,unreg:u=>{URL.revokeObjectURL(u);blobs.delete(u)},imgFrom,toBlob,elOf,blobOf:u=>blobs.get(u),lab:()=>plab,setLab(v){plab=v;keep()},settle:async()=>{endWrite();if(!busy)commit()},say:()=>sy,setSay(v){sy=v;commit()},tracks:()=>au,setTracks(l){au=l;keep()},exporting:()=>exporting,
  /* a slide filled by one picture */
  async photo(f){const o=await ingest(f);fill(o);return JSON.stringify({W,H,bg:'#ffffff',j:{version:fabric.version,objects:[o.toObject(PROPS)]}})},fresh,useT:t=>useT(t),first:()=>TP[0],open:async id=>{const d=await getP(id);if(!d)return false;await leave();pid=id;plab=d.lab||'';dirty=false;await restore(d);setCur(id);return true},cur:()=>pid,drop(){pid='';au=[];sy=null;dirty=false;c.discardActiveObject();c.remove(...c.getObjects());hist=[];meta=[];deck=[];at=-1;pg=0;btns();c.requestRenderAll()},
  async save(name,blob,own){const n=((own||$('name').value).trim().replace(/[\\/:*?"<>|]/g,'')||name.split('.')[0])+'.'+name.split('.').pop();if(dl)return dl.save({filename:n,data:blob});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=n;a.click()},
@@ -689,10 +699,12 @@ const TP=[
 TP.splice(-1,0,...(window.DESIGNS||[]));
 const objs=async t=>{const r=[];for(const d of t.o){let o;if(d.scene){o=await scene(d.scene,t.w,t.h);place(o,t.w/2,t.h/2)}else if(d.el){const g=d.el[0],i=d.el[1];if(!ELS[g])continue;o=mkEl(g,i);if(d.c)o.adj.i.forEach(j=>{const q=o._objects[j];q.set(partCol(q),d.c)});o.scale(d.s/100);o.rotate(d.a);place(o,d.x,d.y)}else if(d.k){o=mkShape(d.k,{fill:d.f,...d.p});o.set({scaleX:d.w/o.width,scaleY:d.h/o.height});place(o,d.x,d.y)}else{o=mkText(d.t,{fontSize:d.s,fontFamily:d.f,width:t.w*.86,...d.p});await fontUp(o);place(o,d.x,d.y)}r.push(o)}return r};
 const useT=async t=>{const l=await objs(t),many=deck.length>1&&[W,H];if(crop)endCrop();c.discardActiveObject();c.remove(...c.getObjects());W=t.w;H=t.h;bg=t.bg;l.forEach(o=>c.add(o));doFit();sync();if(many&&(many[0]!==W||many[1]!==H)){$('pw').value=many[0];$('ph').value=many[1];$('resize').click()}else commit()};
-$('tpl').innerHTML=TP.map((t,i)=>`<button data-p="${i}"><img alt="" id="tp${i}">${t.n}</button>`).join('');
+$('tpl').innerHTML=TP.map((t,i)=>`<button data-p="${i}" data-g="${DESIGN_GROUP(t)}"><img alt="" id="tp${i}">${t.n}</button>`).join('');
+$('tpg').innerHTML=['הכול',...DESIGN_GROUPS].map((g,i)=>`<button type="button" class="btn${i?'':' on'}" aria-pressed="${!i}">${g}</button>`).join('');
+$('tpg').onclick=e=>{const b=e.target.closest('button');if(!b)return;const g=b.textContent;[...$('tpg').children].forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b)});[...$('tpl').children].forEach(x=>x.hidden=g!=='הכול'&&x.dataset.g!==g)};
 $('tpl').onclick=async e=>{const b=e.target.closest('button');if(b){await useT(TP[b.dataset.p]);toast('התבנית שלך. לחיצה על כל פריט פותחת אותו לעריכה')}};
 $('hiopen').onclick=pickFile;$('hiblank').onclick=()=>useT(TP.at(-1)).then(()=>toast('דף חדש מוכן. התחרטת? לחיצה על ביטול תחזיר את הקודם'));
-const tpThumbs=async()=>{for(let i=0;i<TP.length;i++){const t=TP[i],k=200/Math.max(t.w,t.h),s=new fabric.StaticCanvas(null,{width:t.w*k,height:t.h*k,enableRetinaScaling:false,renderOnAddRemove:false});s.setZoom(k);s._renderBackground=x=>{x.save();x.scale(k,k);paint(x,t.bg,t.w,t.h);x.restore()};(await objs(t)).forEach(o=>s.add(o));s.renderAll();$('tp'+i).src=s.lowerCanvasEl.toDataURL('image/jpeg',.85)}};
+const tpThumbs=async()=>{for(let i=0;i<TP.length;i++){await new Promise(r=>setTimeout(r));const t=TP[i],k=200/Math.max(t.w,t.h),s=new fabric.StaticCanvas(null,{width:t.w*k,height:t.h*k,enableRetinaScaling:false,renderOnAddRemove:false});s.setZoom(k);s._renderBackground=x=>{x.save();x.scale(k,k);paint(x,t.bg,t.w,t.h);x.restore()};(await objs(t)).forEach(o=>s.add(o));s.renderAll();$('tp'+i).src=s.lowerCanvasEl.toDataURL('image/jpeg',.85);dispatchEvent(new CustomEvent('template',{detail:i}))}};
 
 window.studio.ready=(async()=>{const get=k=>Promise.race([idb('readonly',o=>o.get(k)),new Promise(r=>setTimeout(r,2500))]).catch(()=>null);let on=false;
  try{const old=await get('draft'),cur=await get('cur');if(old?.s){pid=newId();await restore(old);dirty=true;await flush();await idb('readwrite',o=>o.delete('draft'));setCur(pid);on=true}else if(cur){const d=await getP(cur);if(d){pid=cur;plab=d.lab||'';await restore(d);on=true}}}catch(e){busy=false}
@@ -716,7 +728,12 @@ window.studio.ready=(async()=>{const get=k=>Promise.race([idb('readonly',o=>o.ge
 <script src="mine.js"></script>
 <script src="photos.js"></script>
 <script src="pages.js"></script>
+<script src="qr.js"></script>
+<script src="tools.js"></script>
 <script src="home.js"></script>
 <script src="help.js"></script>
+<script src="tour.js"></script>
+<script src="phone.js"></script>
+<script src="app.js"></script>
 </body>
 </html>

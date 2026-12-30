@@ -6,7 +6,7 @@ if(window.fabric)Object.assign(fabric.Object.prototype,{cornerStrokeColor:'#d433
 const E=window.ELEMENTS||{},q=s=>document.querySelector(s);
 const art=(g,i,st='')=>{const e=E[g]?.[i];return e?`<svg viewBox="0 0 100 100" aria-hidden="true" style="${st}">${e[2].map(([d,c,w])=>`<path d="${d}" ${w?`fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"`:`fill="${c}"`}/>`).join('')}</svg>`:''};
 /* a picture at the head of every tool */
-for(const [t,g,i] of [['deck','חפצים',2],['hist','קישוטים',3],['ai','חפצים',5],['image','חפצים',0],['video','חפצים',1],['sound','חפצים',8],['crop','קישוטים',6],['text','קישוטים',0],['shape','קישוטים',2],['draw','קישוטים',7],['layers','חפצים',2]]){
+for(const [t,g,i] of [['deck','חפצים',2],['hist','קישוטים',3],['ai','חפצים',5],['image','חפצים',0],['video','חפצים',1],['sound','חפצים',8],['crop','קישוטים',6],['text','קישוטים',0],['shape','קישוטים',2],['draw','קישוטים',7],['layers','חפצים',2],['more','קישוטים',1]]){
  const h=q(`#panel [data-t=${t}]>h2`);if(!h)continue;const d=document.createElement('div');d.className='hd';d.dataset.hd=t;h.replaceWith(d);d.append(h);d.insertAdjacentHTML('beforeend',art(g,i))}
 /* circuit traces and chips, all in greys, in the four corners of the work area */
 const S=b=>`<svg viewBox="0 0 200 200">${b}</svg>`,D=document.createElement('div');D.id='deco';D.setAttribute('aria-hidden','true');
