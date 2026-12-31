@@ -261,7 +261,7 @@ const ico=n=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${I
 $$('[data-i]').forEach(b=>b.insertAdjacentHTML('afterbegin',ico(b.dataset.i)));
 const TABS=[['page','דף'],['deck','מצגת'],['ai','AI'],['image','תמונה'],['video','וידאו'],['sound','אודיו'],['crop','חיתוך'],['text','טקסט'],['shape','צורות'],['draw','ציור'],['more','יישומים'],['layers','שכבות']];
 $('rail').innerHTML=TABS.map(([k,n])=>`<button data-tab="${k}" aria-pressed="${k==='page'}">${ico(k)}${n}</button>`).join('');
-let tt;const toast=m=>{$('toast').textContent=m;$('toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('toast').classList.remove('on'),3200)};
+let tt;const TO=$('toast'),toH=TO.parentNode,toast=m=>{const h=document.querySelector('.full3')||toH;if(TO.parentNode!==h)h.append(TO);TO.textContent=m;TO.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>TO.classList.remove('on'),3200)};
 
 if(!window.fabric)$('wait').textContent='העורך לא נטען. בדקו את החיבור לאינטרנט ורעננו את הדף.';
 else{
