@@ -33,6 +33,6 @@ $('webcr').onclick=async()=>{const[W,H]=st.size(),s=Math.max(12,Math.min(W,H)*.0
 st.webOff=()=>mode(false);st.web=()=>{st.go('ai');mode(true);$('aitx').focus()};
 const b=document.createElement('button');b.type='button';b.className='btn';b.id='addweb';b.textContent='תמונה מהאינטרנט';b.onclick=st.web;$('addimg').after(b);
 /* the site's own pages, reached from the main menu */
-const foot=document.createElement('p');foot.id='foot';foot.style.cssText='text-align:center;padding:24px 16px 90px;font-size:15px;margin:0';foot.innerHTML='<a href="about.html" style="color:inherit">על הסטודיז</a> &nbsp;·&nbsp; <a href="privacy.html" style="color:inherit">פרטיות</a>';
+const foot=document.createElement('p');foot.id='foot';foot.style.cssText='text-align:center;padding:24px 16px 90px;font-size:15px;margin:0';foot.innerHTML='<a href="about.html" style="color:inherit">על הסטודיז</a> &nbsp;·&nbsp; <a href="guides.html" style="color:inherit">מדריכים</a> &nbsp;·&nbsp; <a href="examples.html" style="color:inherit">דוגמאות</a> &nbsp;·&nbsp; <a href="privacy.html" style="color:inherit">פרטיות</a>';
 addEventListener('load',()=>$('home')?.append(foot));
 }

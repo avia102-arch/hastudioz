@@ -238,7 +238,7 @@ dialog p{margin:0;font-size:14px;color:var(--soft)}
 <div class="row"><label class="f"><span>סוג קובץ</span><select id="fmt" style="grid-column:1/-1"><option value="png">PNG, איכות מלאה ושקיפות</option><option value="jpeg">JPG, קובץ קטן</option><option value="webp">WebP, לאתרים</option></select></label>
 <label class="f"><span>גודל</span><select id="scl" style="grid-column:1/-1"><option value=".5">חצי</option><option value="1" selected>מקורי</option><option value="2">כפול</option></select></label></div>
 <div id="qr"></div><p id="info"></p>
-<div class="row"><button type="button" class="btn go" id="save">הורדת הקובץ</button><button class="btn">סגירה</button></div>
+<div class="row"><button type="button" class="btn go" id="save">הורדת הקובץ</button><button type="button" class="btn" id="share">שיתוף</button><button class="btn">סגירה</button></div>
 <p id="nodl" hidden>אם ההורדה חסומה, לחצו לחיצה ימנית (או ארוכה בטלפון) על התמונה ובחרו בשמירה.</p>
 </form></dialog>
 <input type="file" id="fileOpen" accept="image/*" hidden><input type="file" id="fileAdd" accept="image/*" multiple hidden>
@@ -249,9 +249,11 @@ dialog p{margin:0;font-size:14px;color:var(--soft)}
 <script src="elements2.js"></script>
 <script src="elements3.js"></script>
 <script src="fonts.js"></script>
+<script src="endless.js"></script>
 <script src="designs.js"></script>
 <script src="designs2.js"></script>
 <script src="designs3.js"></script>
+<script src="designs4.js"></script>
 <script>
 {
 const $=i=>document.getElementById(i),$$=s=>[...document.querySelectorAll(s)];
@@ -367,9 +369,18 @@ const kind=o=>o.type==='image'?'image':o.type==='textbox'?'text':o.kind==='shape
 const each=(k,fn)=>{sel().filter(o=>!k||kind(o)===k).forEach(o=>{fn(o);o.dirty=true;o.setCoords()});c.requestRenderAll()};
 
 /* image adjustments */
+/* green screen: how far a dot's tint is from the chosen one decides how much of it is seen; what is left of the tint on edges is greyed */
+{const FI=fabric.Image.filters,rgb=k=>[1,3,5].map(i=>parseInt(k.slice(i,i+2),16)/255),uv=([r,g,b])=>[-.1687*r-.3313*g+.5*b,.5*r-.4187*g-.0813*b];
+FI.Chroma=fabric.util.createClass(FI.BaseFilter,{type:'Chroma',color:'#00b140',distance:.32,soft:.16,mainParameter:'distance',
+fragmentSource:`precision highp float;uniform sampler2D uTexture;uniform vec2 uKey;uniform vec2 uRange;varying vec2 vTexCoord;void main(){vec4 c=texture2D(uTexture,vTexCoord);vec2 t=vec2(-.1687*c.r-.3313*c.g+.5*c.b,.5*c.r-.4187*c.g-.0813*c.b);float d=distance(t,uKey);float a=smoothstep(uRange.x,uRange.y,d);vec2 n=normalize(uKey);float s=max(0.,dot(t,n)-abs(dot(t,vec2(-n.y,n.x)))*.6);vec2 q=t-n*s;float y=dot(c.rgb,vec3(.299,.587,.114));gl_FragColor=vec4(clamp(vec3(y+1.402*q.y,y-.344*q.x-.714*q.y,y+1.772*q.x),0.,1.),c.a*a);}`,
+span(){const a=.02+this.distance*.42;return[a,a+.012+this.soft*.4]},isNeutralState(){return false},
+applyTo2d(o){const d=o.imageData.data,k=uv(rgb(this.color)),[a,b]=this.span(),l=Math.hypot(...k)||1,nx=k[0]/l,ny=k[1]/l;for(let i=0;i<d.length;i+=4){const R=d[i]/255,G=d[i+1]/255,B=d[i+2]/255,u=-.1687*R-.3313*G+.5*B,v=.5*R-.4187*G-.0813*B,e=Math.min(1,Math.max(0,(Math.hypot(u-k[0],v-k[1])-a)/(b-a))),s=Math.max(0,u*nx+v*ny-Math.abs(-u*ny+v*nx)*.6);d[i+3]*=e*e*(3-2*e);if(s>0&&d[i+3]){const y=.299*R+.587*G+.114*B,U=u-nx*s,V=v-ny*s;d[i]=(y+1.402*V)*255;d[i+1]=(y-.344*U-.714*V)*255;d[i+2]=(y+1.772*U)*255}}},
+getUniformLocations(g,p){return{uKey:g.getUniformLocation(p,'uKey'),uRange:g.getUniformLocation(p,'uRange')}},sendUniformData(g,u){g.uniform2fv(u.uKey,uv(rgb(this.color)));g.uniform2fv(u.uRange,this.span())},
+toObject(){return{type:'Chroma',color:this.color,distance:this.distance,soft:this.soft}}});FI.Chroma.fromObject=(o,f)=>{const x=new FI.Chroma(o);f&&f(x);return x}}
 const M={bw:[.3,.59,.11,0,0,.3,.59,.11,0,0,.3,.59,.11,0,0,0,0,0,1,0],sepia:[.39,.77,.19,0,0,.35,.69,.17,0,0,.27,.53,.13,0,0,0,0,0,1,0],warm:[1.12,0,0,0,.03,0,1.02,0,0,.01,0,0,.84,0,0,0,0,0,1,0],cool:[.88,0,0,0,0,0,1,0,0,.01,0,0,1.14,0,.03,0,0,0,1,0],vint:[.75,.25,.05,0,.07,.12,.78,.08,0,.04,.12,.2,.55,0,.1,0,0,0,1,0],drama:[1.45,-.12,-.08,0,-.13,-.12,1.45,-.08,0,-.13,-.1,-.12,1.45,0,-.13,0,0,0,1,0],fade:[.72,.05,.03,0,.17,.05,.72,.03,0,.17,.05,.05,.7,0,.19,0,0,0,1,0],inv:[-1,0,0,0,1,0,-1,0,0,1,0,0,-1,0,1,0,0,0,1,0]};
 const FX=[['','מקורי'],['bw','שחור־לבן'],['sepia','ספיה'],['warm','חמים'],['cool','קריר'],['vint','וינטג׳'],['drama','דרמטי'],['fade','דהוי'],['inv','תשליל']];
 const build=a=>{const f=[],w=(a.w||0)/100;
+ if(a.ck)f.push(new F.Chroma({color:a.ck,distance:(a.cd??32)/100,soft:(a.cs??16)/100}));
  if(a.key)f.push(new F.RemoveColor({color:a.key,distance:(a.kd??12)/100}));
  if(a.fx&&M[a.fx])f.push(new F.ColorMatrix({matrix:M[a.fx],colorsOnly:true}));
  if(a.b)f.push(new F.Brightness({brightness:a.b/200}));if(a.c)f.push(new F.Contrast({contrast:a.c/200}));if(a.s)f.push(new F.Saturation({saturation:a.s/100}));
@@ -591,7 +602,7 @@ window.studio={size:()=>[W,H],deck:()=>({list:deck,i:pg}),thumbs:shots,
  async pack(t){const l=await objs(t);return JSON.stringify({W:t.w,H:t.h,bg:t.bg,j:{version:fabric.version,objects:l.map(o=>o.toObject(PROPS))}})},
  async setDeck(list,i,label){if(busy)return;endWrite();if(crop)endCrop();const same=deck[pg]===list[i];deck=list;pg=i;if(!same)await load(deck[pg]);push(label)},
  async goPage(i){if(busy||i===pg||!deck[i])return;endWrite();if(crop)endCrop();pg=i;await load(deck[pg]);window.studio.onDeck?.();keep()},
- idb,flush,revive,get TP(){return TP},PROPS,ingest,round,mkShape,refit,getBg:()=>bg,setBg:v=>{bg=v;c.requestRenderAll();commit();sync()},join:()=>join(),setCur,openFile,addFiles,getP,dropP,reg,unreg:u=>{URL.revokeObjectURL(u);blobs.delete(u)},imgFrom,toBlob,elOf,blobOf:u=>blobs.get(u),lab:()=>plab,setLab(v){plab=v;keep()},settle:async()=>{endWrite();if(!busy)commit()},say:()=>sy,setSay(v){sy=v;commit()},ex:()=>ex,setEx(v){ex=v;commit()},tracks:()=>au,/* with a label it is a step that can be undone */setTracks(l,label){au=l;if(label&&hist.length)push(label);else{if(meta[at])meta[at].a=au;keep()}},exporting:()=>exporting,
+ refilter:()=>refilter(),outFile:()=>out,idb,flush,revive,get TP(){return TP},PROPS,ingest,round,mkShape,refit,getBg:()=>bg,setBg:v=>{bg=v;c.requestRenderAll();commit();sync()},join:()=>join(),setCur,openFile,addFiles,getP,dropP,reg,unreg:u=>{URL.revokeObjectURL(u);blobs.delete(u)},imgFrom,toBlob,elOf,blobOf:u=>blobs.get(u),lab:()=>plab,setLab(v){plab=v;keep()},settle:async()=>{endWrite();if(!busy)commit()},say:()=>sy,setSay(v){sy=v;commit()},ex:()=>ex,setEx(v){ex=v;commit()},tracks:()=>au,/* with a label it is a step that can be undone */setTracks(l,label){au=l;if(label&&hist.length)push(label);else{if(meta[at])meta[at].a=au;keep()}},exporting:()=>exporting,
  /* a slide filled by one picture */
  async photo(f){const o=await ingest(f);fill(o);return JSON.stringify({W,H,bg:'#ffffff',j:{version:fabric.version,objects:[o.toObject(PROPS)]}})},fresh,useT:t=>useT(t),first:()=>TP[0],open:async id=>{const d=await getP(id);if(!d)return false;await leave();pid=id;plab=d.lab||'';dirty=false;await restore(d);setCur(id);return true},cur:()=>pid,drop(){pid='';au=[];sy=ex=null;dirty=false;c.discardActiveObject();c.remove(...c.getObjects());hist=[];meta=[];deck=[];at=-1;pg=0;btns();c.requestRenderAll()},
  async save(name,blob,own){const n=((own||$('name').value).trim().replace(/[\\/:*?"<>|]/g,'')||name.split('.')[0])+'.'+name.split('.').pop();if(dl)return dl.save({filename:n,data:blob});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=n;a.click()},
@@ -754,6 +765,11 @@ window.studio.ready=(async()=>{const get=k=>Promise.race([idb('readonly',o=>o.ge
 <script src="phone.js"></script>
 <script src="app.js"></script>
 <script src="kind.js"></script>
+<script src="craft.js"></script>
+<script src="clips.js"></script>
+<script src="print.js"></script>
+<script src="site.js"></script>
+<script src="brand.js"></script>
 <script src="quick.js"></script>
 </body>
 </html>
