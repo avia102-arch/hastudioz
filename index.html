@@ -243,7 +243,8 @@ dialog p{margin:0;font-size:14px;color:var(--soft)}
 </form></dialog>
 <input type="file" id="fileOpen" accept="image/*" hidden><input type="file" id="fileAdd" accept="image/*" multiple hidden>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/fabric.js/5.3.0/fabric.min.js"></script>
+<script src="safe.js"></script>
+<script src="vendor/fabric.min.js"></script>
 <script src="elements.js"></script>
 <script src="elements2.js"></script>
 <script src="elements3.js"></script>
@@ -753,5 +754,6 @@ window.studio.ready=(async()=>{const get=k=>Promise.race([idb('readonly',o=>o.ge
 <script src="phone.js"></script>
 <script src="app.js"></script>
 <script src="kind.js"></script>
+<script src="quick.js"></script>
 </body>
 </html>

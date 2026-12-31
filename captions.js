@@ -9,7 +9,7 @@ st.capEnd=l=>l.reduce((m,o)=>o.cap&&o.visible!==false?Math.max(m,...o.cap.l.map(
 const cap=()=>c.getObjects().find(o=>o.cap),film=()=>c.getObjects().find(o=>o.vid);
 /* how long the page speaks, if it is known */
 const span=()=>{const v=film()?.vid;if(v)return[v.a||0,v.b||v.d];const s=st.say();if(s?.d)return[0,s.d];if(s?.t)return[0,Math.max(2,s.t.length*.075)];const t=st.soundLen((st.tracks()||[]).filter(t=>!t.l));return t?[0,t]:null};
-const cutUp=(text,n)=>text.split(/\n+|(?<=[.!?…])\s+/).map(s=>s.trim()).filter(Boolean).flatMap(s=>{const w=s.split(/\s+/),k=Math.max(1,Math.ceil(w.length/n)),z=Math.ceil(w.length/k);return Array.from({length:k},(_,i)=>w.slice(i*z,i*z+z).join(' ')).filter(Boolean)});
+const cutUp=(text,n)=>text.replace(/([.!?…])\s+/g,'$1\n').split(/\n+/).map(s=>s.trim()).filter(Boolean).flatMap(s=>{const w=s.split(/\s+/),k=Math.max(1,Math.ceil(w.length/n)),z=Math.ceil(w.length/k);return Array.from({length:k},(_,i)=>w.slice(i*z,i*z+z).join(' ')).filter(Boolean)});
 const spread=(parts,T)=>{const len=parts.map(p=>Math.max(6,p.length)),sum=len.reduce((a,b)=>a+b,0);if(!T){let t=0;return parts.map((p,i)=>{const d=Math.max(1.3,len[i]*.085),q=[r1(t),r1(t+d),p];t+=d;return q})}let t=T[0];return parts.map((p,i)=>{const d=(T[1]-T[0])*len[i]/sum,q=[r1(t),r1(t+d),p];t+=d;return q})};
 /* .srt and .vtt */
 const read=s=>{const sec=x=>x.replace(',','.').split(':').reduce((a,b)=>a*60+ +b,0),l=[];for(const b of s.replace(/^\ufeff/,'').replace(/\r/g,'').split(/\n{2,}/)){const m=b.match(/([\d:.,]+)\s*-->\s*([\d:.,]+)[^\n]*\n([\s\S]+)/);if(m)l.push([r1(sec(m[1])),r1(sec(m[2])),m[3].replace(/<[^>]+>/g,'').trim()])}return l.filter(z=>z[1]>z[0]&&z[2])};
