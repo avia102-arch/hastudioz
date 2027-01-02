@@ -173,7 +173,7 @@ dialog p{margin:0;font-size:14px;color:var(--soft)}
 <div class="row"><label class="f"><span>רוחב</span><input type="number" id="pw" min="16" max="5000"></label><label class="f"><span>גובה</span><input type="number" id="ph" min="16" max="5000"></label></div>
 <button class="btn" id="resize">שינוי גודל הדף</button>
 <h3>רקע</h3><div class="row" id="bgp" role="group" aria-label="ערכת צבעים לרקע"></div><div class="sw" id="bgc"></div><div class="sw" id="bgg"></div>
-<div class="sw"><span style="font-size:15px;margin-inline-end:auto">מעבר צבע אישי</span><input type="color" id="bg1" value="#ffd6e0" aria-label="צבע ראשון במעבר"><input type="color" id="bg2" value="#cdb4f6" aria-label="צבע שני במעבר"></div>
+<div hidden><input type="color" id="bg1" value="#ffd6e0" aria-label="צבע ראשון במעבר"><input type="color" id="bg2" value="#cdb4f6" aria-label="צבע שני במעבר"></div>
 <button class="btn" id="bgnone">רקע שקוף</button>
 </section>
 <section data-t="deck" hidden><h2>מצגת</h2></section>
@@ -276,7 +276,7 @@ const c=new fabric.Canvas('c',{preserveObjectStacking:true,selectionColor:'#7d2a
 
 /* page drawing: clip objects to the page, keep handles visible outside it */
 const ck=document.createElement('canvas');ck.width=ck.height=16;{const x=ck.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,16,16);x.fillStyle='#ccc';x.fillRect(0,0,8,8);x.fillRect(8,8,8,8)}
-const paint=(x,b,w,h)=>{if(Array.isArray(b)){const g=x.createLinearGradient(0,0,w*.4,h);g.addColorStop(0,b[0]);g.addColorStop(1,b[1]);x.fillStyle=g}else x.fillStyle=b;x.fillRect(0,0,w,h)};
+const paint=(x,b,w,h)=>{if(Array.isArray(b)){const l=b.filter(k=>typeof k==='string'),o=b.find(k=>k&&typeof k==='object');let g;if(o?.r)g=x.createRadialGradient(w/2,h/2,0,w/2,h/2,Math.hypot(w,h)/2);else if(o){const t=o.a*Math.PI/180,p=Math.cos(t),q=Math.sin(t),d=(Math.abs(w*p)+Math.abs(h*q))/2;g=x.createLinearGradient(w/2-p*d,h/2-q*d,w/2+p*d,h/2+q*d)}else g=x.createLinearGradient(0,0,w*.4,h);l.forEach((k,i)=>g.addColorStop(l.length>1?i/(l.length-1):0,k));x.fillStyle=g}else x.fillStyle=b;x.fillRect(0,0,w,h)};
 c._renderBackground=x=>{x.save();x.transform(...c.viewportTransform);if(!exporting){x.save();x.shadowColor='#4b2a8c59';x.shadowBlur=20*devicePixelRatio;x.shadowOffsetY=5*devicePixelRatio;x.fillStyle='#fff';x.fillRect(0,0,W,H);x.restore()}if(bg)paint(x,bg,W,H);else if(!exporting){x.fillStyle=x.createPattern(ck,'repeat');x.fillRect(0,0,W,H)}x.restore()};
 const ro=c._renderObjects;
 c._renderObjects=function(x,o){x.save();x.beginPath();x.rect(0,0,W,H);x.clip();ro.call(this,x,o);
@@ -363,7 +363,7 @@ const range=(host,id,label,min,max,val,fn,done=commit,unit='')=>{$(host).insertA
  n.onfocus=()=>n.select();n.oninput=()=>{const v=+n.value;if(n.value!==''&&v>=min&&v<=max){i.value=v;fn(+i.value)}};
  n.onchange=()=>{if(n.value!=='')i.value=Math.max(min,Math.min(max,Math.round(+n.value)));i.oninput();done()};n.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();n.blur()}}};
 const setR=(id,v)=>{v=Math.round(v);$(id).value=v;if(document.activeElement!==$(id+'-v'))$(id+'-v').value=v};
-const hex=v=>{try{return typeof v==='string'&&v?'#'+new fabric.Color(v).toHex().toLowerCase():'#000000'}catch(e){return'#000000'}};
+const hex=v=>{if(v?.colorStops)v=v.colorStops.reduce((a,b)=>b.offset<a.offset?b:a).color;try{return typeof v==='string'&&v?'#'+new fabric.Color(v).toHex().toLowerCase():'#000000'}catch(e){return'#000000'}};
 const sel=()=>crop?[]:c.getActiveObjects(),one=()=>sel().length===1?sel()[0]:null;
 const kind=o=>o.type==='image'?'image':o.type==='textbox'?'text':o.kind==='shape'?'shape':'other';
 const each=(k,fn)=>{sel().filter(o=>!k||kind(o)===k).forEach(o=>{fn(o);o.dirty=true;o.setCoords()});c.requestRenderAll()};
@@ -425,7 +425,7 @@ const mkText=(t,p)=>new fabric.Textbox(t,{fontFamily:'Heebo',fontWeight:700,font
 $$('[data-add]').forEach(b=>b.onclick=async()=>{const s=+b.dataset.add*Math.min(W,H)/1080,o=mkText(s>60*Math.min(W,H)/1080?'כותרת חדשה':'הקלידו טקסט',{fontSize:Math.round(s),fontWeight:+b.dataset.add>40?700:400});await fontUp(o);place(o);add(o);write(o,true)});
 /* writing straight on the picture: a text field laid exactly over the item, which is hidden meanwhile */
 const write=(o,all)=>{if(inl||crop||busy||o.group||o.locked)return;const t=document.createElement('textarea');t.id='inl';t.setAttribute('aria-label','כתיבה בתוך התמונה');t.value=o.text;t.spellcheck=false;
- const st=t.style;st.fontFamily=`"${o.fontFamily}"`;st.fontWeight=o.fontWeight;st.fontStyle=o.fontStyle;st.color=o.fill;st.textAlign=o.textAlign;st.textDecoration=o.underline?'underline':'none';st.opacity=o.opacity;if(o.strokeWidth)st.webkitTextStroke=`${o.strokeWidth}px ${o.stroke}`;if(o.textBackgroundColor)st.backgroundColor=o.textBackgroundColor;
+ const st=t.style;st.fontFamily=`"${o.fontFamily}"`;st.fontWeight=o.fontWeight;st.fontStyle=o.fontStyle;st.color=o.fill?.colorStops?hex(o.fill):o.fill;st.textAlign=o.textAlign;st.textDecoration=o.underline?'underline':'none';st.opacity=o.opacity;if(o.strokeWidth)st.webkitTextStroke=`${o.strokeWidth}px ${o.stroke?.colorStops?hex(o.stroke):o.stroke}`;if(o.textBackgroundColor)st.backgroundColor=o.textBackgroundColor;
  inl={o,t};o.render=()=>{};
  inlPos=()=>{if(!inl)return;const q=fabric.util.transformPoint(o.getCenterPoint(),c.viewportTransform);t.dir=o.direction;st.fontSize=o.fontSize+'px';st.lineHeight=o.lineHeight*1.13;st.width=Math.max(o.width,o._arc?o._arc.T*1.1:0)+'px';st.letterSpacing=o.fontSize*(o.ls||0)/1000+'px';st.height=o.height+'px';st.left=q.x+'px';st.top=q.y+'px';st.transformOrigin='0 0';st.transform=`rotate(${o.angle}deg) scale(${z*o.scaleX},${z*o.scaleY}) translate(-50%,-50%)`;t.scrollTop=0};
  t.oninput=()=>{o.set({direction:dirOf(t.value),text:t.value});o.setCoords();$('tx').value=t.value;inlPos();c.requestRenderAll()};
@@ -487,7 +487,7 @@ const brush=()=>{const w=+$('dw').value;let b;if(bk==='spray'){b=new fabric.Spra
  b.color=bk==='mark'?new fabric.Color(dc).setAlpha(.4).toRgba():dc;if(bk==='mark')b.strokeLineCap='square';c.freeDrawingBrush=b};
 range('dr','dw','עובי',1,80,10,brush,()=>{});swatch('dcol',v=>{dc=v;brush()});$('dcol-in').value=dc;
 $('brush').onclick=e=>{const b=e.target.closest('button');if(b){bk=b.dataset.b;$$('#brush button').forEach(x=>x.classList.toggle('on',x===b));brush()}};
-c.on('path:created',e=>{e.path.set({name:'ציור'});commit()});
+c.on('path:created',e=>{e.path.set({name:'ציור'});window.studio.penInk?.(e.path);commit()});
 
 /* page */
 const SZ=[['פוסט מרובע, 1080×1080',1080,1080],['פוסט אנכי, 1080×1350',1080,1350],['סטורי, 1080×1920',1080,1920],['תמונה ממוזערת לסרטון, 1280×720',1280,720],['מצגת, 1920×1080',1920,1080],['A4 לאורך, 1240×1754',1240,1754],['A4 לרוחב, 1754×1240',1754,1240],['כרטיס ביקור, 1063×591',1063,591]];
@@ -593,7 +593,7 @@ const sync=()=>{const l=sel(),o=one(),k=o&&kind(o);$$('.need').forEach(b=>b.disa
  if(k==='text'){window.studio.text?.(o);if(document.activeElement!==$('tx'))$('tx').value=o.text;markFont(o.fontFamily);setR('ts',o.fontSize);setR('tl',o.lineHeight*100);setR('tsw',o.strokeWidth||0);$('tcol-in').value=hex(o.fill);$('tstk-in').value=hex(o.stroke||'#ffffff');$('tbg').checked=!!o.textBackgroundColor;$('tbgc-in').value=hex(o.textBackgroundColor||'#ffd900');
   $('tb').classList.toggle('on',o.fontWeight===700);$('ti').classList.toggle('on',o.fontStyle==='italic');$('tu').classList.toggle('on',!!o.underline);$$('[data-al]').forEach(b=>b.classList.toggle('on',b.dataset.al===o.textAlign))}
  if(k==='shape'){const n=o.fill==='transparent';$('snofill').checked=n;if(!n)$('sfill-in').value=hex(o.fill);$('sstk-in').value=hex(o.stroke);setR('ssw',o.strokeWidth||0)}
- layers()};
+ layers();window.studio?.onSync?.()};
 /* what ai.js may do in the editor */
 let stay=false;
 window.studio={size:()=>[W,H],deck:()=>({list:deck,i:pg}),thumbs:shots,
@@ -602,7 +602,7 @@ window.studio={size:()=>[W,H],deck:()=>({list:deck,i:pg}),thumbs:shots,
  async pack(t){const l=await objs(t);return JSON.stringify({W:t.w,H:t.h,bg:t.bg,j:{version:fabric.version,objects:l.map(o=>o.toObject(PROPS))}})},
  async setDeck(list,i,label){if(busy)return;endWrite();if(crop)endCrop();const same=deck[pg]===list[i];deck=list;pg=i;if(!same)await load(deck[pg]);push(label)},
  async goPage(i){if(busy||i===pg||!deck[i])return;endWrite();if(crop)endCrop();pg=i;await load(deck[pg]);window.studio.onDeck?.();keep()},
- refilter:()=>refilter(),outFile:()=>out,idb,flush,revive,get TP(){return TP},PROPS,ingest,round,mkShape,refit,getBg:()=>bg,setBg:v=>{bg=v;c.requestRenderAll();commit();sync()},join:()=>join(),setCur,openFile,addFiles,getP,dropP,reg,unreg:u=>{URL.revokeObjectURL(u);blobs.delete(u)},imgFrom,toBlob,elOf,blobOf:u=>blobs.get(u),lab:()=>plab,setLab(v){plab=v;keep()},settle:async()=>{endWrite();if(!busy)commit()},say:()=>sy,setSay(v){sy=v;commit()},ex:()=>ex,setEx(v){ex=v;commit()},tracks:()=>au,/* with a label it is a step that can be undone */setTracks(l,label){au=l;if(label&&hist.length)push(label);else{if(meta[at])meta[at].a=au;keep()}},exporting:()=>exporting,
+ refilter:()=>refilter(),outFile:()=>out,idb,flush,revive,get TP(){return TP},PROPS,ingest,round,mkShape,refit,getBg:()=>bg,hex,bgLive:setBg,setBg:v=>{bg=v;c.requestRenderAll();commit();sync()},join:()=>join(),setCur,openFile,addFiles,getP,dropP,reg,unreg:u=>{URL.revokeObjectURL(u);blobs.delete(u)},imgFrom,toBlob,elOf,blobOf:u=>blobs.get(u),lab:()=>plab,setLab(v){plab=v;keep()},settle:async()=>{endWrite();if(!busy)commit()},say:()=>sy,setSay(v){sy=v;commit()},ex:()=>ex,setEx(v){ex=v;commit()},tracks:()=>au,/* with a label it is a step that can be undone */setTracks(l,label){au=l;if(label&&hist.length)push(label);else{if(meta[at])meta[at].a=au;keep()}},exporting:()=>exporting,
  /* a slide filled by one picture */
  async photo(f){const o=await ingest(f);fill(o);return JSON.stringify({W,H,bg:'#ffffff',j:{version:fabric.version,objects:[o.toObject(PROPS)]}})},fresh,useT:t=>useT(t),first:()=>TP[0],open:async id=>{const d=await getP(id);if(!d)return false;await leave();pid=id;plab=d.lab||'';dirty=false;await restore(d);setCur(id);return true},cur:()=>pid,drop(){pid='';au=[];sy=ex=null;dirty=false;c.discardActiveObject();c.remove(...c.getObjects());hist=[];meta=[];deck=[];at=-1;pg=0;btns();c.requestRenderAll()},
  async save(name,blob,own){const n=((own||$('name').value).trim().replace(/[\\/:*?"<>|]/g,'')||name.split('.')[0])+'.'+name.split('.').pop();if(dl)return dl.save({filename:n,data:blob});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=n;a.click()},
@@ -733,6 +733,7 @@ window.studio.ready=(async()=>{const get=k=>Promise.race([idb('readonly',o=>o.ge
 <script src="words.js"></script>
 <script src="gemini.js"></script>
 <script src="text.js"></script>
+<script src="grad.js"></script>
 <script src="decks.js"></script>
 <script src="slides.js"></script>
 <script src="anim.js"></script>
